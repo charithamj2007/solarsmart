@@ -1,0 +1,83 @@
+.energy-module-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.energy-module-card { min-width: 0; padding: 27px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 14px 35px #233c2c08; }
+.energy-module-empty { display: grid; justify-items: start; gap: 12px; }
+.energy-module-icon { width: 41px; height: 41px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 12px; color: var(--green-800); background: #eaf3e9; }
+.energy-module-empty h2 { margin: 0; color: var(--green-950); font-size: 23px; }
+.energy-module-empty p { max-width: 650px; margin: 0 0 5px; color: #78847a; font-size: 12px; line-height: 1.7; }
+.energy-module-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.energy-module-heading h2 { margin: 6px 0 0; color: var(--green-950); font-size: 20px; }
+.energy-result-grid, .report-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.energy-result-grid > div, .report-preview-grid > div { min-width: 0; display: grid; gap: 7px; padding: 14px; border: 1px solid #e8eee6; border-radius: 9px; background: #f9fbf7; }
+.energy-result-grid span, .report-preview-grid span { color: #78847a; font-size: 9px; line-height: 1.5; }
+.energy-result-grid strong, .report-preview-grid strong { overflow-wrap: anywhere; color: var(--green-950); font-family: var(--serif); font-size: 16px; }
+.energy-appliance-list { margin-top: 21px; }
+.energy-appliance-list h3, .report-preview h3 { margin: 0 0 8px; color: var(--green-950); font-size: 14px; }
+.energy-appliance-row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid #edf0eb; color: #607066; font-size: 10px; }
+.energy-appliance-row strong { color: var(--green-900); white-space: nowrap; }
+.assistant-savings { display: grid; justify-items: start; gap: 9px; margin-top: 20px; padding-top: 17px; border-top: 1px solid #edf0eb; }
+.assistant-reduction-input { width: min(100%, 220px); }
+.assistant-reduction-input input { min-width: 0; }
+.assistant-savings-results { width: 100%; }
+.energy-recommendation-list { display: grid; gap: 10px; margin: 0; padding-left: 22px; color: #506056; font-size: 12px; line-height: 1.7; }
+.energy-recommendation-list li { padding-left: 4px; }
+.energy-module-note { margin: 15px 0 0; color: #7d897f; font-size: 10px; line-height: 1.65; }
+.energy-module-form { display: grid; justify-items: start; gap: 14px; }
+.energy-field-label { display: block; color: #39483d; font-size: 11px; font-weight: 700; }
+.energy-field-label > span { color: #89948b; font-weight: 400; }
+.energy-module-form > input, .energy-field > input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #dfe6de; border-radius: 7px; outline: 0; color: #2c3b30; background: white; font-size: 12px; }
+.energy-module-form > input:focus, .energy-field > input:focus, .energy-input-wrap:focus-within { border-color: #7ca886; box-shadow: 0 0 0 3px #4e8d5b18; }
+.energy-module-form input[aria-invalid="true"], .energy-module-form .energy-input-wrap:has(input[aria-invalid="true"]) { border-color: #c7796e; }
+.energy-module-form > .button { margin-top: 2px; }
+.energy-field-error { margin: 0; color: #ad3b32; font-size: 10px; line-height: 1.5; }
+.carbon-results, .investment-results { width: 100%; display: grid; gap: 0; padding: 16px; border: 1px solid #e2ebdf; border-radius: 10px; background: #f5f9f2; }
+.carbon-results > .eyebrow, .investment-results > .eyebrow { margin-bottom: 8px; }
+.carbon-results > div, .investment-results > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #e4ece1; color: #617066; font-size: 10px; }
+.carbon-results strong, .investment-results strong { color: var(--green-900); font-size: 12px; text-align: right; }
+.carbon-results > p { margin: 5px 0 0; color: #7d897f; font-size: 10px; }
+.energy-fields-grid { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.energy-field { min-width: 0; display: grid; align-content: start; gap: 6px; }
+.energy-input-wrap { min-width: 0; min-height: 44px; display: flex; align-items: center; border: 1px solid #dfe6de; border-radius: 7px; background: white; transition: border-color .2s, box-shadow .2s; }
+.energy-input-wrap > span { flex: 0 0 auto; padding-inline: 10px; color: #748078; font-size: 10px; }
+.energy-input-wrap > .energy-input-suffix { padding-right: 11px; padding-left: 5px; color: #88938a; font-size: 9px; white-space: nowrap; }
+.energy-input-wrap input { width: 100%; min-width: 0; min-height: 42px; padding: 9px 10px; border: 0; outline: 0; color: #2c3b30; background: transparent; font-size: 11px; }
+.energy-input-wrap input[aria-invalid="true"] { color: #a83b32; }
+.investment-results-empty { color: #748078; font-size: 11px; line-height: 1.6; }
+.report-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 21px; }
+.report-recommendations { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: #536157; font-size: 10px; line-height: 1.65; }
+.report-preview > .button { margin-top: 19px; }
+.energy-module-card .rooftop-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.energy-module-card .rooftop-intro { margin: 11px 0 18px; color: #78847a; font-size: 11px; line-height: 1.65; }
+.energy-module-card .rooftop-fields { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 12px; }
+.energy-module-card .rooftop-fields > label { min-width: 0; display: grid; gap: 6px; color: #536157; font-size: 10px; font-weight: 600; }
+.energy-module-card .rooftop-fields > label > span { color: #879188; font-weight: 400; }
+.energy-module-card .roof-input-wrap { min-height: 43px; display: flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid #dfe7dd; border-radius: 7px; color: #728a76; background: #fbfcfa; }
+.energy-module-card .roof-input-wrap:focus-within { border-color: #9ab99c; box-shadow: 0 0 0 3px #4e8d5b12; }
+.energy-module-card .roof-input-wrap input { width: 100%; min-width: 0; min-height: 40px; border: 0; outline: 0; color: #4c5c50; background: transparent; font-size: 11px; }
+.energy-module-card .rooftop-fields select { width: 100%; min-height: 43px; padding: 0 11px; border: 1px solid #dfe7dd; border-radius: 7px; outline: 0; color: #4c5c50; background: #fbfcfa; font-size: 11px; }
+.energy-module-card .rooftop-result { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 16px; margin-top: 16px; padding: 14px; border-radius: 9px; background: #f1f7ee; }
+.energy-module-card .rooftop-result-label { grid-column: 1 / -1; color: #7d8b7e; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.energy-module-card .rooftop-result > strong { color: var(--green-950); font-family: var(--serif); font-size: 16px; }
+.energy-module-card .rooftop-capacity { grid-column: 2; grid-row: 2 / span 2; color: var(--green-800); font-family: var(--serif); font-size: 27px; font-weight: 700; text-align: right; white-space: nowrap; }
+.energy-module-card .rooftop-capacity span { color: #7c897f; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 500; }
+.energy-module-card .rooftop-result > p { grid-column: 1; margin: 0; color: #7c897f; font-size: 9px; line-height: 1.5; }
+.energy-module-card .rooftop-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; color: #748176; }
+.energy-module-card .rooftop-note svg { flex: 0 0 auto; margin-top: 1px; color: #819b74; }
+.energy-module-card .rooftop-note p { margin: 0; font-size: 9px; line-height: 1.6; }
+.energy-module-card > .text-link { margin-top: 13px; }
+@media (max-width: 700px) {
+  .energy-module-card { padding: 22px; }
+  .energy-module-card .rooftop-fields { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .energy-module-card { padding: 18px; }
+  .energy-result-grid, .report-preview-grid { grid-template-columns: 1fr; }
+  .energy-fields-grid { grid-template-columns: 1fr; }
+  .energy-module-heading h2 { font-size: 18px; }
+  .energy-module-empty h2 { font-size: 20px; }
+  .energy-appliance-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .carbon-results > div, .investment-results > div { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .carbon-results strong, .investment-results strong { text-align: left; }
+  .energy-module-card .rooftop-result { grid-template-columns: 1fr; }
+  .energy-module-card .rooftop-capacity { grid-column: 1; grid-row: auto; text-align: left; }
+  .energy-module-card .rooftop-result > p { grid-column: 1; }
+}
