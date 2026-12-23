@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SolarSmart
 
 SolarSmart is a React 19 and Vite solar-energy portal with a Node.js/SQLite authentication service.
@@ -49,3 +50,6 @@ npm test
 npm run lint
 npm run build
 ```
+=======
+# solarsmart
+>>>>>>> 92dd8ffd4ecaef5542298ac1ab9972c6340d6a74
