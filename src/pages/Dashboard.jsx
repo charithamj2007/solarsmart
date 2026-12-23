@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react'
-import { ArrowUpRight, BatteryCharging, Download, Gauge, Leaf, Sun, Zap } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight, BatteryCharging, Download, FileText, Gauge, Leaf, Sun, UserRound, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import AnimatedMetricValue from '../components/AnimatedMetricValue'
 import GenerationChart from '../components/GenerationChart'
 import MetricCard from '../components/MetricCard'
 import PageIntro from '../components/PageIntro'
-import useLocalStorage from '../hooks/useLocalStorage'
+import EnergyAnalytics from '../components/EnergyAnalytics'
+import { useAuth } from '../context/AuthContext'
+import { accountRequest } from '../utils/accountApi'
 import { GRID_EMISSIONS_TONNES_PER_KWH } from '../utils/solarCalculations'
 
 const money = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
@@ -97,9 +100,35 @@ function getChartData(period, metrics) {
 }
 
 export default function Dashboard() {
-  const [storedEstimate] = useLocalStorage('solarsmart-saved-estimate', null)
+  const { user } = useAuth()
+  const [calculations, setCalculations] = useState([])
+  const [analytics, setAnalytics] = useState(null)
+  const [activityLoading, setActivityLoading] = useState(true)
+  const [activityError, setActivityError] = useState('')
   const [period, setPeriod] = useState('monthly')
-  const estimate = useMemo(() => normalizeEstimate(storedEstimate), [storedEstimate])
+  useEffect(() => {
+    let active = true
+    accountRequest('/calculations?page=1')
+      .then(({ records, analytics: accountAnalytics }) => {
+        if (active) {
+          setCalculations(records)
+          setAnalytics(accountAnalytics)
+          setActivityError('')
+        }
+      })
+      .catch((error) => {
+        if (active) setActivityError(error.message)
+      })
+      .finally(() => {
+        if (active) setActivityLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+  const solarHistory = useMemo(() => calculations.filter((item) => item.type === 'solar'), [calculations])
+  const electricityHistory = useMemo(() => calculations.filter((item) => item.type === 'electricity'), [calculations])
+  const estimate = useMemo(() => normalizeEstimate(solarHistory[0]?.data), [solarHistory])
   const metrics = useMemo(() => {
     if (!estimate) return null
     const dailyGeneration = estimate.monthlyGeneration / 30
@@ -137,19 +166,85 @@ export default function Dashboard() {
       <PageIntro
         eyebrow="YOUR SOLAR DASHBOARD"
         title={<>A clearer view of<br className="desktop-break" /> your solar journey.</>}
-        description={estimate
-          ? `Results are connected to your saved ${estimate.systemType} estimate for ${estimate.city || 'your location'}.`
-          : 'Save your estimate from the advanced calculator to see personalized energy, savings and performance analytics.'}
-        action={estimate ? 'Update estimate' : 'Create my estimate'}
-        to="/calculator"
+        description={`Welcome, ${user?.fullName || 'SolarSmart member'}. Your account dashboard brings together your saved calculator results and activity.`}
+        action="View profile"
+        to="/profile"
       />
       <section className="container dashboard-content section-block section-top">
+        <div className="account-dashboard-welcome">
+          <div className="account-dashboard-avatar"><UserRound size={20} /></div>
+          <div><span className="eyebrow">PERSONAL DASHBOARD</span><h2>Welcome back, {user?.fullName || 'SolarSmart member'}.</h2><p>Your calculations and recent activity are tied to your account.</p></div>
+          <Link className="button button-outline" to="/profile">Manage profile <ArrowUpRight size={15} /></Link>
+        </div>
+
+        <div className="account-history-grid">
+          <article className="account-history-card">
+            <span className="account-history-icon"><Zap size={17} /></span>
+            <span className="eyebrow">ELECTRICITY CALCULATIONS</span>
+            <h2>{analytics?.totals.electricity ? `${analytics.totals.electricity} saved` : 'No calculations yet'}</h2>
+            {activityLoading ? <p>Loading your account history…</p> : electricityHistory.length ? (
+              <ul>
+                {electricityHistory.slice(0, 3).map((item) => (
+                  <li key={item.id}>
+                    <strong>{energy.format(item.data.monthlyConsumptionKwh)} kWh / month</strong>
+                    <span>{formatMoney(item.data.monthlyBill)} estimated · {new Date(item.createdAt).toLocaleDateString('en-IN')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p>Your saved electricity calculations will appear here.</p>}
+            <Link className="text-link" to="/electricity-calculator">Open electricity calculator <ArrowUpRight size={14} /></Link>
+          </article>
+
+          <article className="account-history-card">
+            <span className="account-history-icon"><Sun size={17} /></span>
+            <span className="eyebrow">PREVIOUS SOLAR CALCULATIONS</span>
+            <h2>{analytics?.totals.solar ? `${analytics.totals.solar} saved` : 'No calculations yet'}</h2>
+            {activityLoading ? <p>Loading your account history…</p> : solarHistory.length ? (
+              <ul>
+                {solarHistory.slice(0, 3).map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.data.systemSizeKw} kW · {item.data.city || 'Solar estimate'}</strong>
+                    <span>{energy.format(item.data.monthlyGeneration)} kWh / month · {new Date(item.createdAt).toLocaleDateString('en-IN')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p>Your saved solar estimates will appear here after you save one while signed in.</p>}
+            <Link className="text-link" to="/calculator">Open solar calculator <ArrowUpRight size={14} /></Link>
+          </article>
+
+          <article className="account-history-card account-report-history">
+            <span className="account-history-icon"><FileText size={17} /></span>
+            <span className="eyebrow">SAVED ENERGY REPORTS</span>
+            <h2>No saved reports</h2>
+            <p>Reports are currently downloaded to your device and are not stored in your account.</p>
+            <Link className="text-link" to="/energy-report">Create an energy report <ArrowUpRight size={14} /></Link>
+          </article>
+
+          <article className="account-history-card account-recent-activity">
+            <span className="account-history-icon"><Gauge size={17} /></span>
+            <span className="eyebrow">RECENT ACTIVITY</span>
+            <h2>{calculations.length ? 'Your latest calculations' : 'Nothing recorded yet'}</h2>
+            {activityLoading ? <p>Loading your account activity…</p> : calculations.length ? (
+              <ul>
+                {calculations.slice(0, 5).map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.type === 'solar' ? 'Saved a solar estimate' : 'Calculated electricity use'}</strong>
+                    <span>{new Date(item.createdAt).toLocaleString('en-IN')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p>Your account activity will appear here after you save a calculation while signed in.</p>}
+          </article>
+        </div>
+        {activityError && <p className="account-error account-dashboard-error" role="alert">Unable to load account history: {activityError}</p>}
+        <EnergyAnalytics analytics={analytics} showTotals={false} />
+
         {!estimate || !metrics ? (
           <div className="dashboard-empty-state">
             <span className="content-card-icon"><Sun size={21} /></span>
             <span className="eyebrow">YOUR RESULTS WILL APPEAR HERE</span>
             <h2>Start with your own solar estimate.</h2>
-            <p>The dashboard uses the latest estimate saved in this browser. It will not fill in sample savings or generation when there is no saved calculation.</p>
+            <p>This account does not have a saved solar estimate yet. Save an estimate while signed in to see its generation and savings analytics here.</p>
             <Link className="button" to="/calculator">Open the advanced calculator <ArrowUpRight size={15} /></Link>
           </div>
         ) : (
@@ -167,20 +262,20 @@ export default function Dashboard() {
             </div>
 
             <div className="dashboard-metrics dashboard-phase6-metrics">
-              <MetricCard icon={Sun} label="Estimated daily generation" value={`${energy.format(metrics.dailyGeneration)} kWh`} note="Average from the calculator estimate." tone="mint" />
-              <MetricCard icon={Sun} label="Estimated monthly generation" value={`${energy.format(metrics.monthlyGeneration)} kWh`} note="Based on a 30-day planning month." tone="mint" />
-              <MetricCard icon={Sun} label="Estimated yearly generation" value={`${energy.format(metrics.annualGeneration)} kWh`} note="Twelve calculated planning months." tone="mint" />
-              <MetricCard icon={Zap} label="Estimated daily savings" value={metrics.dailySavings === null ? 'Not estimated' : formatMoney(metrics.dailySavings)} note={metrics.dailySavings === null ? 'Not represented as grid-bill savings.' : 'Monthly savings divided by 30 days.'} tone="cream" />
-              <MetricCard icon={Zap} label="Estimated monthly savings" value={metrics.monthlySavings === null ? 'Not estimated' : formatMoney(metrics.monthlySavings)} note={metrics.monthlySavings === null ? 'Off-grid system.' : 'Self-use plus entered export credit.'} tone="cream" />
-              <MetricCard icon={Leaf} label="Estimated yearly savings" value={metrics.annualSavings === null ? 'Not estimated' : formatMoney(metrics.annualSavings)} note={metrics.annualSavings === null ? 'Off-grid value depends on system economics.' : 'Monthly estimate multiplied by 12.'} />
+              <MetricCard animateValue icon={Sun} label="Estimated daily generation" value={`${energy.format(metrics.dailyGeneration)} kWh`} note="Average from the calculator estimate." tone="mint" />
+              <MetricCard animateValue icon={Sun} label="Estimated monthly generation" value={`${energy.format(metrics.monthlyGeneration)} kWh`} note="Based on a 30-day planning month." tone="mint" />
+              <MetricCard animateValue icon={Sun} label="Estimated yearly generation" value={`${energy.format(metrics.annualGeneration)} kWh`} note="Twelve calculated planning months." tone="mint" />
+              <MetricCard animateValue icon={Zap} label="Estimated daily savings" value={metrics.dailySavings === null ? 'Not estimated' : formatMoney(metrics.dailySavings)} note={metrics.dailySavings === null ? 'Not represented as grid-bill savings.' : 'Monthly savings divided by 30 days.'} tone="cream" />
+              <MetricCard animateValue icon={Zap} label="Estimated monthly savings" value={metrics.monthlySavings === null ? 'Not estimated' : formatMoney(metrics.monthlySavings)} note={metrics.monthlySavings === null ? 'Off-grid system.' : 'Self-use plus entered export credit.'} tone="cream" />
+              <MetricCard animateValue icon={Leaf} label="Estimated yearly savings" value={metrics.annualSavings === null ? 'Not estimated' : formatMoney(metrics.annualSavings)} note={metrics.annualSavings === null ? 'Off-grid value depends on system economics.' : 'Monthly estimate multiplied by 12.'} />
             </div>
 
             <div className="dashboard-secondary-metrics">
-              <div><span>Recommended system</span><strong>{metrics.systemSizeKw.toFixed(1)} kW</strong></div>
-              <div><span>Installation cost</span><strong>{formatMoney(metrics.installationCost)}</strong></div>
-              <div><span>Estimated payback</span><strong>{metrics.paybackYears === null ? 'Not available' : `${metrics.paybackYears.toFixed(1)} years`}</strong></div>
-              <div><span>System performance ratio</span><strong>{estimate.performanceRatio === undefined ? 'Not recorded' : `${(Number(estimate.performanceRatio) * 100).toFixed(0)}%`}</strong></div>
-              <div><span>Estimated CO₂ reduction</span><strong>{metrics.co2Reduction.toFixed(1)} tonnes / year</strong></div>
+              <div><span>Recommended system</span><strong aria-label={`${metrics.systemSizeKw.toFixed(1)} kW`}><AnimatedMetricValue value={`${metrics.systemSizeKw.toFixed(1)} kW`} /></strong></div>
+              <div><span>Installation cost</span><strong aria-label={formatMoney(metrics.installationCost)}><AnimatedMetricValue value={formatMoney(metrics.installationCost)} /></strong></div>
+              <div><span>Estimated payback</span><strong aria-label={metrics.paybackYears === null ? 'Not available' : `${metrics.paybackYears.toFixed(1)} years`}>{metrics.paybackYears === null ? 'Not available' : <AnimatedMetricValue value={`${metrics.paybackYears.toFixed(1)} years`} />}</strong></div>
+              <div><span>System performance ratio</span><strong aria-label={estimate.performanceRatio === undefined ? 'Not recorded' : `${(Number(estimate.performanceRatio) * 100).toFixed(0)}%`}>{estimate.performanceRatio === undefined ? 'Not recorded' : <AnimatedMetricValue value={`${(Number(estimate.performanceRatio) * 100).toFixed(0)}%`} />}</strong></div>
+              <div><span>Estimated CO₂ reduction</span><strong aria-label={`${metrics.co2Reduction.toFixed(1)} tonnes / year`}><AnimatedMetricValue value={`${metrics.co2Reduction.toFixed(1)} tonnes / year`} /></strong></div>
               <div><span>Panel/module efficiency</span><strong>See module datasheet</strong></div>
             </div>
 

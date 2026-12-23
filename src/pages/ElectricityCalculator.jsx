@@ -2,6 +2,8 @@ import { useMemo, useRef, useState } from 'react'
 import { Activity, CircleDollarSign, Clock3, Plus, RotateCcw, Trash2, Zap } from 'lucide-react'
 import PageIntro from '../components/PageIntro'
 import { ELECTRICITY_RESULT_STORAGE_KEY } from '../utils/energyModules'
+import { useAuth } from '../context/AuthContext'
+import { accountRequest } from '../utils/accountApi'
 import '../styles/electricity-calculator.css'
 
 const createAppliance = (id) => ({
@@ -62,10 +64,16 @@ function formatMoney(value) {
 }
 
 export default function ElectricityCalculator() {
+  const { user } = useAuth()
   const [appliances, setAppliances] = useState(initialAppliances)
   const [tariff, setTariff] = useState('8')
   const [submitted, setSubmitted] = useState(false)
+  const [accountSaveMessage, setAccountSaveMessage] = useState('')
+  const [calculationRecord, setCalculationRecord] = useState(null)
+  const [isSaving, setIsSaving] = useState(false)
   const nextId = useRef(2)
+  const saving = useRef(false)
+  const activeRequestId = useRef('')
 
   const applianceResults = useMemo(
     () => appliances.map((appliance) => ({
@@ -85,22 +93,34 @@ export default function ElectricityCalculator() {
   const monthlyBill = totalMonthlyKwh * Number(tariff)
 
   function updateAppliance(id, field, value) {
+    activeRequestId.current = ''
+    setCalculationRecord(null)
+    setAccountSaveMessage('')
     setAppliances((current) => current.map((appliance) => (
       appliance.id === id ? { ...appliance, [field]: value } : appliance
     )))
   }
 
   function addAppliance() {
+    activeRequestId.current = ''
+    setCalculationRecord(null)
+    setAccountSaveMessage('')
     setAppliances((current) => [...current, createAppliance(nextId.current++)])
   }
 
   function removeAppliance(id) {
+    activeRequestId.current = ''
+    setCalculationRecord(null)
+    setAccountSaveMessage('')
     setAppliances((current) => current.length > 1
       ? current.filter((appliance) => appliance.id !== id)
       : current)
   }
 
   function resetCalculator() {
+    activeRequestId.current = ''
+    setCalculationRecord(null)
+    setAccountSaveMessage('')
     setAppliances([createAppliance(nextId.current++)])
     setTariff('8')
     setSubmitted(false)
@@ -109,6 +129,9 @@ export default function ElectricityCalculator() {
   function handleSubmit(event) {
     event.preventDefault()
     setSubmitted(true)
+    setAccountSaveMessage('')
+    activeRequestId.current = ''
+    setCalculationRecord(null)
     if (isValid) {
       const savedAppliances = applianceResults.map(({ appliance, values }) => ({
         name: appliance.name.trim(),
@@ -118,18 +141,52 @@ export default function ElectricityCalculator() {
         daysPerMonth: values.daysPerMonth,
         monthlyKwh: (values.wattage * values.quantity * values.hoursPerDay * values.daysPerMonth) / 1000,
       }))
-      try {
-        window.localStorage.setItem(ELECTRICITY_RESULT_STORAGE_KEY, JSON.stringify({
+      const result = {
           dailyConsumptionKwh: totalDailyKwh,
           monthlyConsumptionKwh: totalMonthlyKwh,
           tariffPerKwh: Number(tariff),
           monthlyBill: totalMonthlyKwh * Number(tariff),
           appliances: savedAppliances,
           calculatedAt: new Date().toISOString(),
-        }))
+      }
+      try {
+        window.localStorage.setItem(ELECTRICITY_RESULT_STORAGE_KEY, JSON.stringify(result))
       } catch (error) {
         console.error('Unable to save electricity calculator results.', error)
       }
+      const requestId = crypto.randomUUID()
+      activeRequestId.current = requestId
+      setCalculationRecord({ data: result, requestId, saved: false })
+    }
+  }
+
+  async function saveCalculation() {
+    if (!user || !calculationRecord || calculationRecord.saved || saving.current) return
+    saving.current = true
+    setIsSaving(true)
+    setAccountSaveMessage('')
+    try {
+      await accountRequest('/calculations', {
+        method: 'POST',
+        body: JSON.stringify({
+          type: 'electricity',
+          data: calculationRecord.data,
+          requestId: calculationRecord.requestId,
+        }),
+      })
+      if (activeRequestId.current === calculationRecord.requestId) {
+        setCalculationRecord((current) => current?.requestId === calculationRecord.requestId
+          ? { ...current, saved: true }
+          : current)
+        setAccountSaveMessage('This calculation was saved to your account history.')
+      }
+    } catch (error) {
+      if (activeRequestId.current === calculationRecord.requestId) {
+        setAccountSaveMessage(`Unable to save this calculation: ${error.message}`)
+      }
+    } finally {
+      saving.current = false
+      setIsSaving(false)
     }
   }
 
@@ -161,7 +218,12 @@ export default function ElectricityCalculator() {
                 id="electricity-tariff"
                 max="1000"
                 min="0.01"
-                onChange={(event) => setTariff(event.target.value)}
+                onChange={(event) => {
+                  activeRequestId.current = ''
+                  setCalculationRecord(null)
+                  setAccountSaveMessage('')
+                  setTariff(event.target.value)
+                }}
                 step="0.01"
                 type="number"
                 value={tariff}
@@ -240,6 +302,7 @@ export default function ElectricityCalculator() {
               Check the highlighted fields to calculate your electricity use.
             </p>
           )}
+          {accountSaveMessage && <p className={`electricity-validation-summary${calculationRecord?.saved ? ' is-success' : ''}`} role="status">{accountSaveMessage}</p>}
 
           <div className="electricity-form-actions">
             <button className="electricity-add-button" onClick={addAppliance} type="button">
@@ -247,6 +310,16 @@ export default function ElectricityCalculator() {
             </button>
             <div className="electricity-primary-actions">
               <button className="button" type="submit">Calculate consumption <Activity size={16} /></button>
+              {user && calculationRecord && (
+                <button
+                  className="button button-outline electricity-save-button"
+                  disabled={isSaving || calculationRecord.saved}
+                  onClick={saveCalculation}
+                  type="button"
+                >
+                  {isSaving ? 'Saving…' : calculationRecord.saved ? 'Saved to history' : 'Save result'}
+                </button>
+              )}
               <button aria-label="Reset calculator" className="electricity-reset-button" onClick={resetCalculator} type="button">
                 <RotateCcw size={15} /> Reset
               </button>

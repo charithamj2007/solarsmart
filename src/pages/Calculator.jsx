@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, BatteryCharging, Check, CircleAlert, Info, Leaf, RotateCcw, Sun, Zap } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import CalculatorNumberField from '../components/CalculatorNumberField'
@@ -8,6 +8,8 @@ import SolarRecommendations from '../components/SolarRecommendations'
 import { locationData } from '../data/locationData'
 import { useSolarLocation } from '../context/SolarLocationContext'
 import useLocalStorage from '../hooks/useLocalStorage'
+import { useAuth } from '../context/AuthContext'
+import { accountRequest } from '../utils/accountApi'
 import {
   BATTERY_DEPTH_OF_DISCHARGE,
   BATTERY_EFFICIENCY,
@@ -57,10 +59,15 @@ function formatKwh(value) {
 
 export default function Calculator() {
   const [searchParams] = useSearchParams()
+  const { user } = useAuth()
   const { selectedLocation, selectLocation, updateSunlightHours } = useSolarLocation()
   const [storedInputs, setStoredInputs] = useLocalStorage('solarsmart-calculator-inputs', initialInputs)
   const [savedEstimate, setSavedEstimate] = useLocalStorage('solarsmart-saved-estimate', null)
   const [notice, setNotice] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [accountSavedRequestId, setAccountSavedRequestId] = useState('')
+  const requestId = useRef(null)
+  const saving = useRef(false)
   const inputs = useMemo(() => normalizeInputs(storedInputs), [storedInputs])
   const estimate = useMemo(
     () => calculateAdvancedSolarEstimate(inputs, selectedLocation.peakSunHours),
@@ -75,29 +82,68 @@ export default function Calculator() {
     if (match) selectLocation(match)
   }, [searchParams, selectLocation])
 
+  useEffect(() => {
+    requestId.current = null
+    setAccountSavedRequestId('')
+  }, [inputs, selectedLocation, user?.id])
+
   function updateInput(name, value) {
+    requestId.current = null
+    setAccountSavedRequestId('')
     setStoredInputs((previous) => ({ ...normalizeInputs(previous), [name]: value }))
     setNotice('')
   }
 
-  function saveEstimate() {
+  async function saveEstimate() {
+    if (saving.current) return
     if (!estimate.valid) {
       setNotice('Review the highlighted inputs before saving your estimate.')
       return
     }
 
-    setSavedEstimate({
+    const saveRequestId = requestId.current || crypto.randomUUID()
+    requestId.current = saveRequestId
+    const saved = {
       ...estimate,
       ...inputs,
       city: selectedLocation.city,
       state: selectedLocation.state,
       peakSunHours: Number(selectedLocation.peakSunHours),
       savedAt: new Date().toISOString(),
-    })
-    setNotice('Your estimate is saved to this browser and dashboard.')
+    }
+    setSavedEstimate(saved)
+    if (!user) {
+      setNotice('Your estimate is saved to this browser.')
+      return
+    }
+    if (accountSavedRequestId === saveRequestId) {
+      setNotice('This estimate is already saved to your account.')
+      return
+    }
+    saving.current = true
+    setIsSaving(true)
+    try {
+      await accountRequest('/calculations', {
+        method: 'POST',
+        body: JSON.stringify({ type: 'solar', data: saved, requestId: saveRequestId }),
+      })
+      if (requestId.current === saveRequestId) {
+        setAccountSavedRequestId(saveRequestId)
+        setNotice('Your estimate is saved to your account and dashboard.')
+      } else {
+        setNotice('The previous estimate was saved. Save again to store your current changes.')
+      }
+    } catch (error) {
+      setNotice(`Saved in this browser, but not to your account: ${error.message}`)
+    } finally {
+      saving.current = false
+      setIsSaving(false)
+    }
   }
 
   function resetInputs() {
+    requestId.current = null
+    setAccountSavedRequestId('')
     setStoredInputs(initialInputs)
     const defaultLocation = locationData.find(({ city }) => city === 'Bengaluru')
     if (defaultLocation) selectLocation(defaultLocation)
@@ -314,7 +360,14 @@ export default function Calculator() {
           )}
 
           <div className="form-actions">
-            <button className="button" disabled={!estimate.valid} onClick={saveEstimate} type="button">Save this estimate <ArrowRight size={16} /></button>
+            <button
+              className="button"
+              disabled={!estimate.valid || isSaving || Boolean(requestId.current && accountSavedRequestId === requestId.current)}
+              onClick={saveEstimate}
+              type="button"
+            >
+              {isSaving ? 'Saving…' : accountSavedRequestId ? 'Saved to your account' : 'Save this estimate'} <ArrowRight size={16} />
+            </button>
             <button className="reset-button" onClick={resetInputs} type="button"><RotateCcw size={14} /> Reset</button>
           </div>
           {notice && <p className="form-notice" role="status"><Check size={15} /> {notice}</p>}

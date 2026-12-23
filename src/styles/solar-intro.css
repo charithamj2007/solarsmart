@@ -1,0 +1,253 @@
+.solar-intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  color: #f2fff4;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(32, 111, 63, .28), transparent 42%),
+    radial-gradient(ellipse at 50% 115%, rgba(26, 107, 57, .2), transparent 47%),
+    linear-gradient(145deg, #06160f 0%, #092318 48%, #06170f 100%);
+  animation: solar-intro-arrive .3s ease-out both;
+  isolation: isolate;
+}
+
+.solar-intro.is-closing {
+  pointer-events: none;
+  animation: solar-intro-leave .26s ease-in both;
+}
+
+.solar-intro__grid {
+  position: absolute;
+  z-index: -1;
+  inset: -50%;
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(119, 222, 141, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(119, 222, 141, .12) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, #000 4%, transparent 62%);
+  animation: solar-intro-grid-drift 24s linear infinite;
+}
+
+.solar-intro__particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.solar-intro__particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #adffba;
+  box-shadow: 0 0 8px 2px rgba(104, 255, 139, .62);
+  opacity: 0;
+  animation: solar-intro-particle-rise 4.8s ease-in-out infinite;
+}
+
+.solar-intro__particle.is-gold {
+  background: #ffe3a1;
+  box-shadow: 0 0 9px 2px rgba(255, 202, 105, .68);
+}
+
+.solar-intro__trail {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 780px);
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(82, 255, 128, .7) 48%, transparent);
+  box-shadow: 0 0 24px 4px rgba(67, 255, 119, .34);
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleX(.08);
+  transform-origin: center;
+  animation: solar-intro-trail 1.3s cubic-bezier(.16, .7, .3, 1) .18s both;
+}
+
+.solar-intro__trail::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(238, 255, 235, .95);
+  border-radius: 50%;
+  background: #eaffd8;
+  box-shadow: 0 0 8px 3px #a5ffae, 0 0 26px 9px rgba(69, 255, 113, .75);
+  content: '';
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: solar-intro-spark-pass .9s cubic-bezier(.2, .65, .35, 1) .28s both;
+}
+
+.solar-intro__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.solar-intro__brand-mark {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid rgba(158, 255, 172, .48);
+  border-radius: 23px;
+  color: #c9ffd0;
+  background: linear-gradient(145deg, rgba(131, 255, 154, .2), rgba(26, 121, 62, .14));
+  box-shadow: 0 0 35px rgba(65, 255, 116, .2), inset 0 0 20px rgba(137, 255, 152, .09);
+  opacity: 0;
+  transform: translateY(14px) scale(.8);
+  animation: solar-intro-logo-reveal .72s cubic-bezier(.18, .8, .25, 1) .67s both;
+}
+
+.solar-intro__wordmark {
+  margin: 0;
+  color: #f5fff4;
+  font-size: clamp(42px, 8vw, 68px);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 30px rgba(157, 255, 166, .2);
+  transform: translateY(12px);
+  animation: solar-intro-word-reveal .64s ease-out .77s both;
+}
+
+.solar-intro__wordmark span {
+  color: #8be69a;
+  font-weight: 500;
+}
+
+.solar-intro__tagline {
+  margin: 17px 0 0;
+  color: rgba(224, 245, 225, .78);
+  font-size: clamp(12px, 2.4vw, 15px);
+  font-weight: 500;
+  letter-spacing: .045em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: solar-intro-tagline-reveal .55s ease-out 1.05s both;
+}
+
+.solar-intro__skip {
+  position: absolute;
+  z-index: 2;
+  top: max(24px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 1px solid rgba(192, 242, 197, .28);
+  border-radius: 999px;
+  color: #e8f7e9;
+  background: rgba(13, 51, 30, .58);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.solar-intro__skip:hover {
+  border-color: rgba(163, 255, 175, .7);
+  background: rgba(22, 87, 47, .78);
+  box-shadow: 0 0 20px rgba(89, 255, 125, .18);
+}
+
+.solar-intro__skip:focus-visible {
+  outline: 2px solid #a7ffae;
+  outline-offset: 3px;
+}
+
+.solar-intro__horizon {
+  position: absolute;
+  right: -15%;
+  bottom: -34%;
+  left: -15%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(29, 128, 62, .14), transparent 68%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+@keyframes solar-intro-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes solar-intro-leave {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes solar-intro-grid-drift {
+  to { transform: translate3d(58px, 58px, 0); }
+}
+
+@keyframes solar-intro-particle-rise {
+  0%, 100% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.65); }
+  45%, 60% { opacity: .85; }
+  50% { transform: translate3d(8px, -15px, 0) scale(1); }
+}
+
+@keyframes solar-intro-trail {
+  0% { opacity: 0; transform: translate(-50%, -50%) scaleX(.08); }
+  18% { opacity: .95; }
+  72% { opacity: .75; }
+  100% { opacity: .2; transform: translate(-50%, -50%) scaleX(1); }
+}
+
+@keyframes solar-intro-spark-pass {
+  0% { left: 0; opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes solar-intro-logo-reveal {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes solar-intro-word-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes solar-intro-tagline-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .solar-intro__particles .solar-intro__particle:nth-child(n + 9) {
+    display: none;
+  }
+
+  .solar-intro__trail {
+    width: 88vw;
+  }
+
+  .solar-intro__skip {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-intro,
+  .solar-intro *,
+  .solar-intro *::before,
+  .solar-intro *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

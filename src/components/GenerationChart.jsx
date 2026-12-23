@@ -3,6 +3,8 @@ import {
 } from 'recharts'
 
 export default function GenerationChart({ data, title = 'Your solar outlook' }) {
+  const isAnimationActive = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   return (
     <div className="chart-card">
       <div className="chart-heading">
@@ -23,7 +25,15 @@ export default function GenerationChart({ data, title = 'Your solar outlook' }) 
               contentStyle={{ border: '1px solid #e6ece5', borderRadius: 12, boxShadow: '0 12px 30px #152b1d12' }}
               formatter={(value) => [`${value} kWh`, 'Solar generation']}
             />
-            <Bar dataKey="generation" fill="#328252" radius={[5, 5, 0, 0]} maxBarSize={28} />
+            <Bar
+              animationDuration={850}
+              animationEasing="ease-out"
+              dataKey="generation"
+              fill="#328252"
+              isAnimationActive={isAnimationActive}
+              maxBarSize={28}
+              radius={[5, 5, 0, 0]}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

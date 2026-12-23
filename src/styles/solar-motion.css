@@ -1,0 +1,1005 @@
+:root {
+  --green-950: #071E22;
+  --green-900: #123B40;
+  --green-800: #168B83;
+  --green-700: #168B83;
+  --green-600: #54E1C1;
+  --green-100: #EAF4EF;
+  --green-50: #F1F3EF;
+  --line: #dce6e0;
+}
+
+body {
+  background: linear-gradient(180deg, #fbfdfb 0, #f8fbf7 38%, #fff 100%);
+}
+
+.site-header {
+  border-bottom-color: rgba(179, 226, 186, .13);
+  background: rgba(7, 31, 19, .94);
+  box-shadow: 0 8px 26px rgba(4, 27, 15, .12);
+}
+
+.brand {
+  color: #f5fff5;
+}
+
+.brand-light {
+  color: #9de8a7;
+}
+
+.brand-mark {
+  color: #0a2818;
+  background: linear-gradient(145deg, #b8f5b7, #75d98c);
+  box-shadow: 0 0 20px rgba(112, 231, 132, .2);
+}
+
+.main-nav {
+  color: #d3e6d6;
+}
+
+.nav-link:hover,
+.nav-link.is-active,
+.nav-more summary:hover,
+.nav-more[open] summary {
+  color: #aaf2b3;
+}
+
+.nav-link.is-active::after {
+  border-radius: 2px;
+  background: linear-gradient(90deg, #69d982, #bbffa9);
+  box-shadow: 0 0 10px rgba(115, 255, 139, .62);
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-link::after {
+  transform: scaleX(0);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.nav-more summary {
+  color: #d3e6d6;
+  transition: color .18s ease;
+}
+
+.chevron {
+  color: #9db8a2;
+}
+
+.nav-dropdown {
+  border-color: rgba(173, 224, 181, .2);
+  background: rgba(9, 43, 26, .98);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+
+.nav-dropdown .nav-link {
+  color: #d4e8d7;
+}
+
+.nav-dropdown .nav-link:hover {
+  color: #b4f7bd;
+  background: rgba(157, 241, 168, .1);
+}
+
+.search-bar-header .search-input-wrap {
+  border-color: rgba(182, 226, 188, .23);
+  color: #acd7b1;
+  background: rgba(255, 255, 255, .07);
+}
+
+.search-bar-header .search-input-wrap:focus-within {
+  border-color: rgba(158, 241, 168, .68);
+  background: rgba(255, 255, 255, .1);
+  box-shadow: 0 0 0 3px rgba(110, 233, 133, .12);
+}
+
+.search-bar-header .search-input-wrap input {
+  color: #f3fff4;
+}
+
+.search-bar-header .search-input-wrap input::placeholder {
+  color: #a8c4ac;
+}
+
+.search-bar-header .search-submit {
+  color: #082313;
+  background: #9dec9f;
+}
+
+.search-bar-header .search-submit:hover {
+  background: #bdffc0;
+}
+
+.header-cta {
+  border-color: #9ceca6;
+  color: #0a2818;
+  background: linear-gradient(120deg, #b5f6b6, #7edd91);
+}
+
+.header-cta:hover {
+  border-color: #c8ffcb;
+  color: #071d11;
+  background: linear-gradient(120deg, #c8ffcb, #91efa0);
+  box-shadow: 0 8px 24px rgba(105, 235, 129, .25);
+}
+
+.auth-nav-links,
+.auth-nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.auth-nav-login,
+.auth-nav-logout {
+  color: #d3e6d6;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color .18s ease;
+}
+
+.auth-nav-login:hover,
+.auth-nav-logout:hover {
+  color: #aaf2b3;
+}
+
+.auth-nav-register {
+  min-height: 36px;
+  padding-inline: 12px;
+  border-color: rgba(165, 236, 171, .42);
+  color: #dff6e1;
+  background: rgba(255, 255, 255, .075);
+  box-shadow: none;
+}
+
+.auth-nav-register:hover {
+  color: #eaffec;
+  background: rgba(125, 221, 143, .16);
+  box-shadow: 0 0 18px rgba(105, 235, 129, .12);
+}
+
+.auth-nav-name {
+  max-width: 120px;
+  overflow: hidden;
+  color: #e4f4e6;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+.auth-nav-logout {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+}
+
+.auth-nav-error {
+  color: #ffd1c9;
+  font-size: 10px;
+}
+
+.menu-toggle {
+  border-color: rgba(193, 237, 199, .25);
+  color: #ddf5df;
+  background: rgba(255, 255, 255, .08);
+}
+
+.main-nav.is-open {
+  animation: solar-menu-enter .2s ease-out both;
+}
+
+.page-intro {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(166, 218, 157, .2), transparent 40%),
+    linear-gradient(120deg, #f1f7ee, #fafcf9 70%);
+}
+
+.page-intro::after {
+  position: absolute;
+  top: -90px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(89, 153, 94, .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(89, 153, 94, .035), 0 0 0 54px rgba(89, 153, 94, .025);
+  content: '';
+  pointer-events: none;
+}
+
+.page-intro-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.button {
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgba(21, 94, 51, .12);
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease,
+    border-color .2s ease;
+}
+
+.button:active {
+  transform: translateY(0) scale(.98);
+}
+
+.button:focus-visible,
+.text-link:focus-visible,
+.nav-link:focus-visible,
+.main-nav summary:focus-visible {
+  outline: 2px solid #79c989;
+  outline-offset: 3px;
+}
+
+.content-card,
+.benefit-card,
+.step-card,
+.metric-card,
+.location-card,
+.scheme-card,
+.service-card,
+.panel-type-card,
+.solar-explainer-card,
+.solar-how-card,
+.solar-system-card,
+.solar-tips-card,
+.solar-learning-card,
+.solar-environment-card,
+.energy-module-card,
+.electricity-appliance-card,
+.electricity-stat-card,
+.dashboard-side-card,
+.dashboard-empty-state,
+.chart-card,
+.comparison-card,
+.selected-location-card,
+.solar-potential-card,
+.search-result-card,
+.contact-form-card,
+.calculator-form-card {
+  animation: solar-card-enter .44s cubic-bezier(.2, .7, .25, 1) both;
+  transition:
+    transform .24s ease,
+    border-color .24s ease,
+    box-shadow .24s ease,
+    background-color .24s ease;
+}
+
+.content-card:nth-child(2),
+.benefit-card:nth-child(2),
+.step-card:nth-child(2),
+.metric-card:nth-child(2),
+.location-card:nth-child(2),
+.scheme-card:nth-child(2),
+.service-card:nth-child(2),
+.electricity-appliance-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.content-card:nth-child(3),
+.benefit-card:nth-child(3),
+.step-card:nth-child(3),
+.metric-card:nth-child(3),
+.location-card:nth-child(3),
+.scheme-card:nth-child(3),
+.service-card:nth-child(3),
+.electricity-appliance-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.content-card:nth-child(4),
+.metric-card:nth-child(4),
+.location-card:nth-child(4),
+.electricity-appliance-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.content-card,
+.benefit-card,
+.step-card,
+.metric-card,
+.location-card,
+.scheme-card,
+.service-card,
+.panel-type-card,
+.solar-system-card,
+.solar-learning-card,
+.solar-how-card,
+.electricity-appliance-card,
+.electricity-stat-card,
+.dashboard-side-card,
+.chart-card,
+.comparison-card,
+.search-result-card {
+  border-color: rgba(39, 105, 56, .13);
+}
+
+.content-card:hover,
+.benefit-card:hover,
+.step-card:hover,
+.metric-card:hover,
+.location-card:hover,
+.scheme-card:hover,
+.service-card:hover,
+.panel-type-card:hover,
+.solar-system-card:hover,
+.solar-learning-card:hover,
+.solar-how-card:hover,
+.electricity-appliance-card:hover,
+.electricity-stat-card:hover,
+.dashboard-side-card:hover,
+.chart-card:hover,
+.comparison-card:hover,
+.search-result-card:hover {
+  border-color: rgba(65, 160, 82, .42);
+  box-shadow: 0 14px 34px rgba(19, 76, 38, .11), 0 0 0 1px rgba(107, 195, 115, .08);
+  transform: translateY(-3px);
+}
+
+.content-card-icon,
+.metric-icon,
+.benefit-icon,
+.step-icon,
+.solar-intro__brand-mark,
+.energy-module-icon,
+.form-icon {
+  transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+}
+
+.content-card:hover .content-card-icon,
+.benefit-card:hover .benefit-icon,
+.step-card:hover .step-icon,
+.metric-card:hover .metric-icon,
+.energy-module-card:hover .energy-module-icon {
+  box-shadow: 0 0 20px rgba(85, 180, 95, .18);
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+.content-card-icon svg,
+.metric-icon svg,
+.benefit-icon svg,
+.step-icon svg,
+.search-result-icon svg {
+  transition: transform .24s ease;
+}
+
+.content-card:hover .content-card-icon svg,
+.metric-card:hover .metric-icon svg,
+.benefit-card:hover .benefit-icon svg,
+.step-card:hover .step-icon svg {
+  transform: scale(1.08);
+}
+
+.chart-card {
+  box-shadow: 0 12px 30px rgba(25, 60, 33, .045);
+}
+
+.chart-legend i {
+  box-shadow: 0 0 10px rgba(50, 130, 82, .35);
+}
+
+.route-transition {
+  position: relative;
+  animation: solar-route-enter .32s cubic-bezier(.2, .65, .25, 1) both;
+}
+
+.route-transition::before {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(102, 218, 124, .78), transparent);
+  content: '';
+  pointer-events: none;
+  animation: solar-route-spark .52s ease-out both;
+}
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  padding: 48px 24px 70px;
+  color: #173c26;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(80, 197, 104, .2), transparent 34%),
+    radial-gradient(ellipse at 92% 84%, rgba(183, 219, 136, .14), transparent 34%),
+    linear-gradient(140deg, #061a11 0%, #0c2e1d 52%, #071b12 100%);
+  isolation: isolate;
+}
+
+.auth-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.auth-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b6ffba;
+  box-shadow: 0 0 11px 3px rgba(115, 255, 136, .5);
+  animation: auth-particle-float 6s ease-in-out infinite;
+}
+
+.auth-particles span:nth-child(1) { top: 14%; left: 12%; animation-delay: -1s; }
+.auth-particles span:nth-child(2) { top: 70%; left: 18%; animation-delay: -3.2s; }
+.auth-particles span:nth-child(3) { top: 24%; left: 83%; animation-delay: -2.1s; }
+.auth-particles span:nth-child(4) { top: 82%; left: 77%; animation-delay: -4s; }
+.auth-particles span:nth-child(5) { top: 48%; left: 7%; animation-delay: -2.8s; }
+.auth-particles span:nth-child(6) { top: 12%; left: 63%; animation-delay: -.7s; }
+.auth-particles span:nth-child(7) { top: 90%; left: 42%; animation-delay: -3.8s; }
+.auth-particles span:nth-child(8) { top: 43%; left: 94%; animation-delay: -1.6s; }
+
+.auth-orbit {
+  position: absolute;
+  z-index: -1;
+  width: min(58vw, 680px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(148, 236, 158, .07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-orbit-one {
+  top: -45%;
+  left: -20%;
+  box-shadow: 0 0 0 35px rgba(148, 236, 158, .025), 0 0 0 75px rgba(148, 236, 158, .018);
+}
+
+.auth-orbit-two {
+  right: -25%;
+  bottom: -60%;
+  width: min(70vw, 820px);
+  border-color: rgba(239, 211, 135, .07);
+}
+
+.auth-layout {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 940px);
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  overflow: hidden;
+  border: 1px solid rgba(190, 237, 191, .22);
+  border-radius: 24px;
+  background: #fafffa;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, .34), 0 0 45px rgba(97, 220, 118, .09);
+  animation: solar-card-enter .5s ease both;
+}
+
+.auth-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 37px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 70% 80%, rgba(99, 221, 115, .24), transparent 42%),
+    linear-gradient(145deg, #0b3822, #071b12 78%);
+}
+
+.auth-brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f7fff7;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.07em;
+}
+
+.auth-brand > span:last-child > span {
+  color: #a4e9a9;
+  font-weight: 500;
+}
+
+.auth-brand-mark {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(185, 255, 190, .4);
+  border-radius: 12px;
+  color: #c9ffd0;
+  background: rgba(157, 241, 168, .12);
+  box-shadow: 0 0 20px rgba(103, 232, 123, .16);
+}
+
+.auth-story-eyebrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: #a9eab0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.auth-story h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  margin: 15px 0 13px;
+  color: #f3fff4;
+  font-size: clamp(29px, 3.2vw, 39px);
+  line-height: 1.12;
+}
+
+.auth-story > p {
+  position: relative;
+  z-index: 1;
+  max-width: 330px;
+  margin: 0;
+  color: #c1d9c5;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.auth-story-glow {
+  position: absolute;
+  right: -20%;
+  bottom: -30%;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(74, 201, 98, .16);
+  filter: blur(35px);
+}
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px clamp(28px, 5vw, 58px);
+  background: linear-gradient(150deg, #fff, #f8fcf7);
+}
+
+.auth-form-heading {
+  margin-bottom: 22px;
+}
+
+.auth-form-heading .eyebrow {
+  color: var(--green-700);
+}
+
+.auth-form-heading h1 {
+  margin: 8px 0 8px;
+  color: #0c3420;
+  font-size: clamp(25px, 3vw, 33px);
+  line-height: 1.15;
+  letter-spacing: -.055em;
+}
+
+.auth-form-heading p {
+  margin: 0;
+  color: #748278;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.auth-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 17px;
+  color: #1c683a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.auth-form {
+  display: grid;
+  gap: 17px;
+}
+
+.auth-field {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  color: #31483a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.auth-field input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dce8dc;
+  border-radius: 9px;
+  outline: 0;
+  color: #183a24;
+  background: #fff;
+  font-size: 12px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.auth-field input:focus {
+  border-color: #69b879;
+  box-shadow: 0 0 0 3px rgba(72, 163, 89, .13);
+}
+
+.auth-field small {
+  color: #7f8e82;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.auth-password-wrap {
+  min-width: 0;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 12px;
+  border: 1px solid #dce8dc;
+  border-radius: 9px;
+  color: #6e8973;
+  background: white;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.auth-password-wrap:focus-within {
+  border-color: #69b879;
+  box-shadow: 0 0 0 3px rgba(72, 163, 89, .13);
+}
+
+.auth-password-wrap input {
+  min-width: 0;
+  min-height: 43px;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.auth-password-wrap input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+.auth-password-toggle {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  color: #60816a;
+  background: transparent;
+}
+
+.auth-password-toggle:hover {
+  color: #17613a;
+  background: #edf6ed;
+}
+
+.auth-password-toggle:focus-visible,
+.auth-checkbox input:focus-visible {
+  outline: 2px solid #69b879;
+  outline-offset: 2px;
+}
+
+.auth-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: -3px;
+}
+
+.auth-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #647568;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.auth-checkbox input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #247447;
+}
+
+.auth-inline-link,
+.auth-switch a {
+  color: #247447;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.auth-inline-link:hover,
+.auth-switch a:hover {
+  color: #0b3e22;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 2px;
+  border-color: #1b7040;
+  color: #f7fff7;
+  background: linear-gradient(120deg, #1d7140, #145632);
+  box-shadow: 0 8px 23px rgba(25, 100, 54, .2);
+}
+
+.auth-submit:hover:not(:disabled) {
+  border-color: #1d7d45;
+  background: linear-gradient(120deg, #26844c, #17663a);
+  box-shadow: 0 10px 28px rgba(25, 130, 62, .28);
+}
+
+.auth-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.auth-switch {
+  margin: 21px 0 0;
+  color: #748278;
+  font-size: 10px;
+  text-align: center;
+}
+
+.auth-register-form {
+  gap: 12px;
+}
+
+.auth-register-form .auth-field input {
+  min-height: 40px;
+}
+
+.auth-register-form .auth-password-wrap,
+.auth-register-form .auth-password-wrap input {
+  min-height: 40px;
+}
+
+.auth-register-form .auth-password-toggle {
+  height: 38px;
+}
+
+.auth-terms {
+  margin-top: 2px;
+}
+
+.auth-error,
+.auth-notice,
+.auth-success {
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border: 1px solid #f0c3bb;
+  border-radius: 9px;
+  color: #8d342b;
+  background: #fff5f2;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.auth-notice {
+  border-color: #dce9d9;
+  color: #4a654c;
+  background: #f1f8ef;
+}
+
+.auth-success {
+  border-color: #b9dfbd;
+  color: #1a6635;
+  background: #eff9ef;
+}
+
+.auth-back-button {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.auth-home-link {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  color: #b3cdb7;
+  font-size: 10px;
+  transform: translateX(-50%);
+}
+
+.auth-home-link:hover {
+  color: white;
+}
+
+.auth-route-loading {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  color: #45634b;
+  font-size: 12px;
+}
+
+.auth-route-loading[role="status"] {
+  padding: 20px;
+}
+
+@keyframes solar-route-enter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes solar-route-spark {
+  from { left: -35%; opacity: 0; }
+  20% { opacity: .8; }
+  to { left: 100%; opacity: 0; }
+}
+
+@keyframes solar-card-enter {
+  from { opacity: .25; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes solar-menu-enter {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-particle-float {
+  0%, 100% { opacity: .15; transform: translate3d(0, 8px, 0); }
+  50% { opacity: .85; transform: translate3d(8px, -12px, 0); }
+}
+
+@media (max-width: 850px) {
+  .main-nav {
+    border-bottom-color: rgba(176, 224, 183, .16);
+    background: rgba(7, 31, 19, .985);
+    box-shadow: 0 14px 26px rgba(2, 19, 10, .3);
+  }
+
+  .nav-dropdown {
+    background: rgba(255, 255, 255, .055);
+  }
+
+  .nav-dropdown .nav-link:hover {
+    background: rgba(157, 241, 168, .1);
+  }
+
+  .auth-nav-links,
+  .auth-nav-user {
+    justify-content: flex-start;
+    padding: 11px 5px;
+  }
+
+  .auth-nav-name {
+    max-width: 180px;
+  }
+
+  .header-search,
+  .search-bar-header {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .route-transition {
+    animation-duration: .24s;
+  }
+
+  .page-intro::after {
+    right: -180px;
+    opacity: .65;
+  }
+
+  .auth-page {
+    padding: 20px 14px 58px;
+  }
+
+  .auth-layout {
+    width: min(100%, 470px);
+    min-height: auto;
+    grid-template-columns: 1fr;
+    border-radius: 19px;
+  }
+
+  .auth-story {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 29px 23px;
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+  }
+
+  .auth-form-heading h1 {
+    font-size: clamp(24px, 7vw, 31px);
+  }
+
+  .auth-register-form {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition,
+  .route-transition::before,
+  .main-nav.is-open,
+  .auth-layout,
+  .auth-particles span,
+  .content-card,
+  .benefit-card,
+  .step-card,
+  .metric-card,
+  .location-card,
+  .scheme-card,
+  .service-card,
+  .panel-type-card,
+  .solar-explainer-card,
+  .solar-how-card,
+  .solar-system-card,
+  .solar-tips-card,
+  .solar-learning-card,
+  .solar-environment-card,
+  .energy-module-card,
+  .electricity-appliance-card,
+  .electricity-stat-card,
+  .dashboard-side-card,
+  .dashboard-empty-state,
+  .chart-card,
+  .comparison-card,
+  .selected-location-card,
+  .solar-potential-card,
+  .search-result-card,
+  .contact-form-card,
+  .calculator-form-card {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+
+  .content-card:hover,
+  .benefit-card:hover,
+  .step-card:hover,
+  .metric-card:hover,
+  .location-card:hover,
+  .scheme-card:hover,
+  .service-card:hover,
+  .panel-type-card:hover,
+  .solar-system-card:hover,
+  .solar-learning-card:hover,
+  .solar-how-card:hover,
+  .electricity-appliance-card:hover,
+  .electricity-stat-card:hover,
+  .dashboard-side-card:hover,
+  .chart-card:hover,
+  .comparison-card:hover,
+  .search-result-card:hover {
+    transform: none;
+  }
+}

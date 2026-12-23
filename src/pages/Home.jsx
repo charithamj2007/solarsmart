@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, CircleDollarSign,
   Compass, Home as HomeIcon, Landmark, Leaf, Search, ShieldCheck, Sun, Zap,
@@ -7,6 +8,7 @@ import AnimatedStats from '../components/AnimatedStats'
 import ContentCard from '../components/ContentCard'
 import SectionHeading from '../components/SectionHeading'
 import SolarIllustration from '../components/SolarIllustration'
+import '../styles/home-animated.css'
 
 const benefits = [
   {
@@ -57,13 +59,42 @@ const solutions = [
 ]
 
 export default function Home() {
+  useEffect(() => {
+    const revealItems = document.querySelectorAll('[data-home-reveal]')
+    if (!revealItems.length) return undefined
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || !('IntersectionObserver' in window)
+    ) {
+      revealItems.forEach((item) => item.classList.add('home-revealed'))
+      return undefined
+    }
+
+    revealItems.forEach((item) => item.classList.add('home-reveal-pending'))
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('home-revealed')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
+
+    revealItems.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <section className="home-hero">
+        <div aria-hidden="true" className="home-energy-particles">
+          {Array.from({ length: 10 }, (_, index) => <span key={index} />)}
+        </div>
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
             <span className="eyebrow"><span className="eyebrow-dot" /> A SMARTER WAY TO GO SOLAR</span>
-            <h1>Power Your Future<br /><span>with Solar Energy</span></h1>
+            <h1>Power Your Future.<br /><span>Think Smart. Save Energy.</span></h1>
             <p className="hero-description">
               Discover what rooftop solar could mean for your home. Estimate your savings, explore clean energy solutions and take your next step with confidence.
             </p>
@@ -87,7 +118,7 @@ export default function Home() {
 
       <AnimatedStats />
 
-      <section className="section-block container benefits-section" id="solar-benefits">
+      <section className="section-block container benefits-section" data-home-reveal id="solar-benefits">
         <SectionHeading
           eyebrow="WHY SOLARSMART"
           title="Good energy. Better-informed decisions."
@@ -103,7 +134,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="how-section">
+      <section className="how-section" data-home-reveal>
         <div className="container">
           <div className="how-heading">
             <SectionHeading eyebrow="HOW SOLARSMART WORKS" title="From curious to confident." description="Your solar journey can start right here. Take it one useful step at a time." />
@@ -121,14 +152,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-block container solutions-section" id="solar-solutions">
+      <section className="section-block container solutions-section" data-home-reveal id="solar-solutions">
         <div className="solutions-heading"><SectionHeading eyebrow="EXPLORE SOLAR SOLUTIONS" title="The right place to start is yours." description="A practical estimate, a local sunshine snapshot or a guide to choosing a professional—find the help that fits." /><Link className="text-link" to="/search">Search all resources <ArrowUpRight size={15} /></Link></div>
         <div className="content-grid content-grid-three">
           {solutions.map((solution) => <ContentCard key={solution.title} {...solution} linkLabel="Explore solution" />)}
         </div>
       </section>
 
-      <section className="scheme-feature">
+      <section className="scheme-feature" data-home-reveal>
         <div className="container scheme-feature-inner">
           <div className="scheme-feature-copy">
             <span className="eyebrow eyebrow-light"><Landmark size={14} /> GOVERNMENT SOLAR SCHEMES</span>
@@ -148,7 +179,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="awareness-feature section-block container">
+      <section className="awareness-feature section-block container" data-home-reveal>
         <div className="awareness-visual">
           <div className="awareness-sun"><Sun size={32} /></div>
           <div className="awareness-horizon" />
@@ -164,7 +195,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-banner">
+      <section className="home-banner" data-home-reveal>
         <div className="container home-banner-inner">
           <div><span className="eyebrow eyebrow-light">SUNSHINE IS A GREAT PLACE TO START</span><h2>Ready to see what your roof could do?</h2><p>A few details can help you picture your solar potential.</p></div>
           <Link className="button button-white" to="/calculator">Calculate My Solar Needs <ArrowUpRight size={16} /></Link>

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
-import { ArrowUpRight, Leaf, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Leaf, Menu, UserRound, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import SearchBar from './SearchBar'
 
 const primaryLinks = [
@@ -18,6 +19,7 @@ const moreLinks = [
   { to: '/carbon-calculator', label: 'Carbon Footprint Calculator' },
   { to: '/solar-investment', label: 'Solar Investment & Payback' },
   { to: '/energy-report', label: 'Downloadable Energy Report' },
+  { to: '/energy-history', label: 'Energy history' },
   { to: '/locations', label: 'Location explorer' },
   { to: '/awareness', label: 'Solar awareness' },
   { to: '/schemes', label: 'Government schemes' },
@@ -32,7 +34,9 @@ function linkClass({ isActive }) {
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
   const moreMenuRef = useRef(null)
+  const { user, logout } = useAuth()
 
   function closeMenu() {
     setMenuOpen(false)
@@ -45,6 +49,16 @@ export default function Header() {
       return
     }
     setMenuOpen(true)
+  }
+
+  async function handleLogout() {
+    setLogoutError('')
+    try {
+      await logout()
+      closeMenu()
+    } catch {
+      setLogoutError('Unable to log out. Please try again.')
+    }
   }
 
   return (
@@ -88,9 +102,24 @@ export default function Header() {
               ))}
             </div>
           </details>
+          {user ? (
+            <div className="auth-nav-user">
+              <Link aria-label="Open your profile" className="auth-nav-name" onClick={closeMenu} to="/profile">
+                <span className="auth-nav-avatar"><UserRound size={15} /></span>
+                {user.fullName}
+              </Link>
+              <button className="auth-nav-logout" onClick={handleLogout} type="button">Log out</button>
+            </div>
+          ) : (
+            <div className="auth-nav-links">
+              <Link className="auth-nav-login" onClick={closeMenu} to="/login">Log in</Link>
+              <Link className="button button-small auth-nav-register" onClick={closeMenu} to="/register">Register</Link>
+            </div>
+          )}
           <Link className="button button-small header-cta" onClick={closeMenu} to="/calculator">
             Get started <ArrowUpRight size={15} />
           </Link>
+          {logoutError && <span className="auth-nav-error" role="alert">{logoutError}</span>}
         </nav>
       </div>
     </header>
